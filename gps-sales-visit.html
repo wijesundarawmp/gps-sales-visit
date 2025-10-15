@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sales Visit GPS Logger</title>
+  <script>
+    function captureLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          // Google Form base URL
+          const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSeW5mi5T07b_sjacUp9qWVU2e4pF-NuRQZGTaZMW6GRX1qDtA/viewform";
+
+          // Field IDs
+          const params = new URLSearchParams({
+            "entry.284188469": lat,              // Latitude
+            "entry.1400977310": lon,             // Longitude
+            "entry.1781692924": "Yasitha",       // Name
+            "entry.1888042488": "0382232231",    // Contact No
+            "entry.552163026": "ABC",            // Address
+            "entry.147908758": "ABC",            // Location
+            "entry.2015415556": "071xxxxxxx",    // Mobile
+            "entry.319957963": "FTTH",           // Service Type
+            "entry.1120402310": "FTTH",          // Package
+            "entry.489043015": "Re Visit",       // Visit Type
+            "entry.2016091107": "abc"            // Remarks
+          });
+
+          // Redirect to the form with GPS and other data
+          window.location.href = `${formURL}?${params.toString()}`;
+        }, function(error) {
+          alert("Location access denied or unavailable.");
+        });
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+  </script>
+</head>
+<body onload="captureLocation()">
+  <h2>Capturing your location and redirecting to the sales visit form...</h2>
+</body>
+</html>
